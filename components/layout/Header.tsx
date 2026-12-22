@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { ContactButton } from "@/components/ui/ContactButton";
 import { Text } from "@/components/ui/Text";
 import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
@@ -13,14 +14,12 @@ export type LanguageLink = { code: string; name: string; href: string };
 
 export function Header({
   brand,
-  phoneNumber,
   menu,
   languages,
   homeHref,
   locale,
 }: {
   brand: SiteConfig["brand"];
-  phoneNumber?: string;
   menu: MenuItem[];
   /** Empty when there is only one language. */
   languages: LanguageLink[];
@@ -60,7 +59,7 @@ export function Header({
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-field bg-primary font-heading font-bold text-surface"
+              className="grid size-10 shrink-0 place-items-center rounded-field bg-accent-strong font-heading text-xl font-bold text-surface"
             >
               {brand.initial}
             </span>
@@ -69,7 +68,7 @@ export function Header({
             <span className="block truncate font-heading text-lg font-bold text-primary">
               <Text text={brand.name} locale={locale} />
             </span>
-            <span className="hidden text-xs text-text-muted sm:block lg:hidden xl:block">
+            <span className="block text-xs font-semibold text-accent-strong">
               <Text text={brand.subtitle} locale={locale} />
             </span>
           </span>
@@ -100,15 +99,10 @@ export function Header({
               </ul>
             </nav>
           )}
-          {phoneNumber && (
-            <a
-              href={`tel:${phoneNumber}`}
-              aria-label={t(ui.call, locale)}
-              className="grid size-11 place-items-center rounded-full bg-accent-strong text-surface lg:hidden"
-            >
-              <Phone aria-hidden="true" className="size-5" />
-            </a>
-          )}
+          {/* On smaller screens the action bar has the buttons. */}
+          <div className="hidden lg:block">
+            <ContactButton kind="booking" locale={locale} />
+          </div>
           <button
             ref={toggle}
             type="button"

@@ -1,53 +1,40 @@
-# Brief: <vállalkozás neve>
+# Brief: Minta Autószerviz (bemutató oldal)
 
-> Ez egy kitöltendő minta. Ügyfél-oldalnál az agent az issue alapján tölti ki.
+> Az 1. számú issue alapján. A műhely kitalált: az oldallal valódi szerelőket keresünk meg.
 
 ## Kinek készül
-- Név:
-- Típus (település / autószerelő / cukrászda / …):
-- Település:
-- Kik a látogatók / vásárlók:
+- Név: Minta Autószerviz (FELTÉTELEZÉS az issue-ból)
+- Típus: autószerelő műhely
+- Település: nincs megadva
+- Kik a látogatók: szerelők, akiknek a Netvibe bemutatja, és az ő ügyfeleik, főleg mobilról érkező helyi autósok
 
 ## Fő cél
-<hívás, foglalás, rendelés, információ>
+Hívás és online időpontfoglalás.
 
 ## Szekciók (sorrend és kapcsolás: `content/site.ts`)
-- [ ] Nyitókép (hero)
-- [ ] Gyorsgombok
-- [ ] Közleménysáv
-- [ ] Események (kategóriák: )
-- [ ] Esemény beküldése (demó űrlap)
-- [ ] Látnivalók
-- [ ] Élő adatok (csak valódi adatforrással!)
-- [ ] Helyi partnerek
-- [ ] Időpontfoglalás (demó űrlap)
-- [ ] Hírek
-- [ ] Szolgáltatások / gyakori ügyek
-- [ ] Letölthető dokumentumok
-- [ ] Galéria
-- [ ] Vélemények (csak valós vélemény!)
-- [ ] Hírlevél (demó űrlap)
-- [ ] Nyitvatartás
-- [ ] Kapcsolat
-- [ ] Térkép, megközelítés
+- [x] Nyitókép (hero)
+- [x] Szolgáltatások
+- [x] Így működik
+- [x] Javításkövetés bemutatása („Hamarosan”, csak szemléltető ábra)
+- [x] Nyitvatartás
+- [x] Kapcsolat
+- [x] Térkép, megközelítés
 
 ## Nyelvek
-- Második nyelv (nincs / melyik):
-- Ki ellenőrzi a fordítást:
+- Csak magyar, magázás.
 
 ## Hangulat
-- Színek:
-- Logó, fotók (van / nincs):
-- Milyen érzést keltsen:
-
-## Valós adatok (ami megvan)
-- Cím:
-- Telefon:
-- E-mail:
-- Nyitvatartás:
+- Színek: sötét alap, narancs kiemelés
+- Logó, fotók: nincs, a nyitókép saját rajz
+- Milyen érzést keltsen: letisztult, megbízható, nem hivalkodó
 
 ## Demó automatizáció
-<pl. foglalás a booking.netvibe.hu-n, chatbot, hűségkártya>
+- Időpontfoglalás a booking.netvibe.hu-n. A bemutató műhely még nincs létrehozva; ha kész, a címe a
+  `content/site.ts` fájl `booking.url` mezőjébe kerül. Addig a gomb egy rövid magyarázatot mutat.
 
 ## Helykitöltők (még elkérendő adatok)
--
+- Cím, pontos hely a térképhez, megközelítés és parkolás
+- Telefonszám, e-mail-cím
+- Nyitvatartás
+- Irányárak
+- Adatkezelési tájékoztató, impresszum

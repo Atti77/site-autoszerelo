@@ -1,7 +1,7 @@
-# Weboldal-sablon
+# Minta Autószerviz – bemutató weboldal
 
-Statikus, backend nélküli weboldal helyi ügyfeleknek (Next.js, Tailwind CSS). Az első típus: **település**.
-A sablon egy kitalált települést, Mintafalvát mutatja be.
+Statikus, backend nélküli bemutató oldal autószerelő műhelyeknek (Next.js, Tailwind CSS). A műhely kitalált.
+A `site-template` sablonból készült.
 
 ## Megnézés helyben
 
@@ -10,38 +10,35 @@ npm install
 npm run dev
 ```
 
-Ezután: http://localhost:3000 (magyar) és http://localhost:3000/sk (második nyelv).
+Ezután: http://localhost:3000
 
 A kész, feltölthető oldalt az `npm run build` az `out/` mappába teszi. A buildhez internet kell, mert ekkor
 tölti le a betűtípusokat (a látogató böngészője már nem fordul a Google-höz).
 
-## Új ügyfél oldala
-
-A komponensekhez nem kell nyúlni, ezeket kell átírni:
+## Mit hol lehet átírni
 
 | Fájl | Mi van benne |
 |---|---|
-| `content/site.ts` | Az ügyfél összes szövege és adata, a szekciók sorrendje és ki/be kapcsolása, a második nyelv |
+| `content/site.ts` | Az oldal összes szövege és adata, a szekciók sorrendje és ki/be kapcsolása |
 | `content/theme.ts` | Színek, betűtípusok, lekerekítés |
-| `content/ui.ts` | Közös feliratok (gombok, űrlapmezők, hibaüzenetek), ritkán kell módosítani |
-| `public/` | Képek (WebP/AVIF, előre méretezve) és letölthető fájlok |
-| `docs/brief.md` | Az ügyfél briefje |
+| `content/ui.ts` | Közös feliratok (gombok, a bemutató magyarázatai), ritkán kell módosítani |
+| `public/` | Képek (WebP/AVIF, előre méretezve) |
+| `docs/brief.md` | Az oldal briefje |
 
+- **„Időpontfoglalás” gomb:** a `booking.url` címét nyitja meg. Amíg üres, a gomb elmagyarázza, hogy a foglaló
+  még nem elérhető.
+- **„Hívás” gomb:** a `contact.phone.number` számot hívja. Amíg üres, a gomb jelzi, hogy ez bemutató.
 - **Szekció ki- és bekapcsolása:** `sections` lista, `enabled: true / false`. A menüpontja és a rá mutató
-  gombok is eltűnnek. A sorrend a lista sorrendje; a lábléc mindig alul marad.
-- **Második nyelv:** `secondLanguage`. A szöveg `{ hu: "...", sk: "..." }` alakú; ha nincs fordítás, a magyar jelenik meg.
-- **Hiányzó adat:** `[HELYKITÖLTŐ: mi hiányzik]`. Az oldalon sárga kiemeléssel látszik.
-- **Hiányzó kép:** ha nincs `src`, vagy a kép nem töltődik be, semleges rajz jelenik meg.
-- **Minta tartalom:** `sample: true` az eseménynél és a hírnél. Élesítéskor vegye ki: a minta események a
-  dátumuk után is látszanak, a valódiak maguktól eltűnnek.
-- **Telefonszám:** a látható szöveget (`display`) és a hívott számot (`number`) is át kell írni.
+  linkek is eltűnnek. A sorrend a lista sorrendje; a lábléc mindig alul marad.
+- **Hiányzó adat:** `[HELYKITÖLTŐ: mi hiányzik]`. Az oldalon kiemelve látszik.
 
 ## Élesítés előtt
 
-1. Nincs az oldalon `[HELYKITÖLTŐ: ...]` és minta tartalom.
-2. `sampleBanner.enabled: false`.
-3. Az ügyfél jóváhagyta: `approvedByClient: true` (addig `noindex`, a Google nem listázza) és `url` kitöltve.
-4. A demó űrlapok (időpontfoglalás, esemény-beküldés, hírlevél) kikapcsolva vagy valódi szolgáltatásra cserélve.
+1. Nincs az oldalon `[HELYKITÖLTŐ: ...]`.
+2. A telefonszám és a foglalóoldal címe ki van töltve.
+3. `sampleBanner.enabled: false`, és a `brand.subtitle`, a `seo` és a `footer` szövege már nem bemutatóról szól.
+4. Az ügyfél jóváhagyta: `approvedByClient: true` (addig `noindex`, a Google nem listázza) és `url` kitöltve.
+5. A kiszolgáló tömörítve (gzip vagy brotli) adja ki a fájlokat, különben mobilon lassabban tölt be.
 
 ## Ellenőrzés
 

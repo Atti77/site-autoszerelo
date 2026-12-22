@@ -44,13 +44,17 @@ function PicturePlaceholder({ label }: { label?: string }) {
   return (
     <svg
       viewBox="0 0 400 240"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMid slice"
       className="absolute inset-0 size-full bg-surface-muted"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      <circle cx="312" cy="66" r="22" className="fill-surface" />
-      <path d="M0 170 80 110l60 36 90-76 70 58 100-34v146H0z" className="fill-primary-light" opacity=".25" />
-      <path d="M0 200c70-34 130-30 200-12s130 14 200-14v66H0z" className="fill-primary" opacity=".35" />
+      {/* A neutral street map */}
+      <g className="fill-none stroke-line" strokeWidth="10">
+        <path d="M-10 60 410 20M-10 150l420-30M-10 225l420 10M70-10 110 250M210-10l10 260M330-10l-30 260" />
+      </g>
+      <path d="M-10 190C90 170 150 90 250 90s110-50 160-60" className="fill-none stroke-line-strong" strokeWidth="6" />
+      <path d="M200 122c-16-20-24-31-24-44a24 24 0 0 1 48 0c0 13-8 24-24 44z" className="fill-accent" />
+      <circle cx="200" cy="78" r="9" className="fill-surface" />
     </svg>
   );
 }

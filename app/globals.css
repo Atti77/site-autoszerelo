@@ -3,10 +3,8 @@
 /* Values come from content/theme.ts (see lib/themeStyle.ts). Do not put colors here. */
 @theme inline {
   --color-primary: var(--site-primary);
-  --color-primary-light: var(--site-primary-light);
   --color-accent: var(--site-accent);
   --color-accent-strong: var(--site-accent-strong);
-  --color-accent-on-dark: var(--site-accent-on-dark);
   --color-accent-soft: var(--site-accent-soft);
   --color-background: var(--site-background);
   --color-surface: var(--site-surface);
@@ -17,7 +15,7 @@
   --color-line-strong: var(--site-line-strong);
   --color-footer: var(--site-footer);
   --color-placeholder: var(--site-placeholder);
-  --font-heading: var(--site-font-heading), Georgia, serif;
+  --font-heading: var(--site-font-heading), system-ui, sans-serif;
   --font-body: var(--site-font-body), system-ui, sans-serif;
   --radius-card: var(--site-radius);
   --radius-field: calc(var(--site-radius) * 0.7);
@@ -27,6 +25,20 @@
 @layer base {
   html {
     scroll-padding-top: 4.25rem;
+  }
+
+  /* Keeps focused elements above the sticky action bar. */
+  @media (width < 64rem) {
+    html {
+      scroll-padding-bottom: 7rem;
+    }
+  }
+
+  /* From here the demo banner is sticky together with the header. */
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-top: 6.5rem;
+    }
   }
 
   body {
@@ -39,8 +51,7 @@
     @apply font-heading text-primary leading-tight font-bold;
   }
 
-  button:not(:disabled),
-  label:has(input) {
+  button:not(:disabled) {
     cursor: pointer;
   }
 
@@ -48,12 +59,6 @@
     outline: 3px solid var(--site-accent-strong);
     outline-offset: 2px;
   }
-
-  /* The strong accent is too dark to see on dark panels. */
-  .on-dark :focus-visible {
-    outline-color: var(--site-accent-on-dark);
-  }
-
 
   @media (prefers-reduced-motion: no-preference) {
     html {

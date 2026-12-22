@@ -16,7 +16,6 @@ export type LinkItem = {
   label: LocalizedText;
   /** `#anchor` links disappear when their section is switched off. No href = plain text. */
   href?: string;
-  icon?: IconName;
 };
 
 export type SectionHeading = {
@@ -31,119 +30,23 @@ export type SectionHeading = {
 
 export type HeroContent = {
   id: string;
-  /** In the OTHER language: Slovak on the Hungarian page, Hungarian on the Slovak one. */
-  greeting?: LocalizedText;
+  eyebrow?: LocalizedText;
   title: LocalizedText;
   lead: LocalizedText;
-  image?: SiteImage;
-  actions: LinkItem[];
-};
-
-export type QuickLinksContent = {
-  id: string;
-  title: LocalizedText;
-  items: (LinkItem & { href: string; description: LocalizedText; icon: IconName; highlighted?: boolean })[];
-};
-
-export type NoticeContent = { id: string; label: LocalizedText; text: LocalizedText };
-
-export type EventCategoryId =
-  | "sport"
-  | "church"
-  | "school"
-  | "community"
-  | "heritage"
-  | "public"
-  | "other";
-
-export type EventCategory = { id: EventCategoryId; label: LocalizedText; icon: IconName };
-
-export type SiteEvent = {
-  title: LocalizedText;
-  category: EventCategoryId;
-  /** YYYY-MM-DD. Past events disappear on their own, except samples. */
-  date: string;
-  /** HH:MM */
-  time: string;
-  place: LocalizedText;
-  description?: LocalizedText;
-  image?: SiteImage;
-  /** Shows a "Minta" badge and keeps the event visible after its date. */
-  sample?: boolean;
-};
-
-export type EventsContent = SectionHeading & {
-  notifyLink?: LinkItem;
-  emptyMessage: LocalizedText;
-  items: SiteEvent[];
-};
-
-export type SubmitEventContent = SectionHeading & {
-  places: LocalizedText[];
-  steps: { icon: IconName; title: LocalizedText; text: LocalizedText }[];
-};
-
-export type LiveInfoContent = SectionHeading & {
-  items: { label: LocalizedText; value: LocalizedText }[];
-};
-
-export type SightsContent = SectionHeading & {
-  feature?: { title: LocalizedText; text: LocalizedText; image?: SiteImage; link?: LinkItem };
-  items: {
-    title: LocalizedText;
-    text: LocalizedText;
-    badges: LocalizedText[];
-    image?: SiteImage;
-  }[];
-};
-
-export type PartnersContent = SectionHeading & { items: (LinkItem & { icon: IconName })[] };
-
-export type BookingContent = SectionHeading & {
-  steps: { title: LocalizedText; text: LocalizedText }[];
-  services: { id: string; label: LocalizedText }[];
-  /** 0 = Sunday ... 6 = Saturday */
-  openWeekdays: number[];
-  /** HH:MM */
-  slots: string[];
-  daysShown: number;
 };
 
 export type ServicesContent = SectionHeading & {
   items: (LinkItem & { icon: IconName; text: LocalizedText })[];
 };
 
-export type NewsContent = SectionHeading & {
-  emptyMessage: LocalizedText;
-  /** The first item is shown large. */
-  items: {
-    category: LocalizedText;
-    title: LocalizedText;
-    summary: LocalizedText;
-    image?: SiteImage;
-    href?: string;
-    sample?: boolean;
-  }[];
-};
+export type Step = { icon: IconName; title: LocalizedText; text: LocalizedText };
 
-export type DocumentsContent = SectionHeading & {
-  emptyMessage: LocalizedText;
-  items: {
-    title: LocalizedText;
-    /** Path under `public/`, e.g. `/documents/form.pdf`. */
-    file?: string;
-    /** e.g. "PDF, 120 kB" */
-    meta?: LocalizedText;
-  }[];
-};
+export type HowItWorksContent = SectionHeading & { steps: Step[] };
 
-export type GalleryContent = SectionHeading & {
-  items: (SiteImage & { caption?: LocalizedText })[];
-};
-
-export type NewsletterContent = SectionHeading & {
-  benefits: LocalizedText[];
-  consent: LocalizedText;
+export type RepairTrackingContent = SectionHeading & {
+  steps: Step[];
+  /** Index of the step that is highlighted as an example. */
+  exampleStep: number;
 };
 
 export type OpeningHoursContent = SectionHeading & {
@@ -162,11 +65,6 @@ export type ContactContent = SectionHeading & {
   people: { name: LocalizedText; role: LocalizedText; phone?: Phone; email?: Email }[];
 };
 
-export type TestimonialsContent = SectionHeading & {
-  /** Only real, approved quotes. */
-  items: { quote: LocalizedText; author: LocalizedText }[];
-};
-
 export type FooterContent = {
   id: string;
   about: LocalizedText;
@@ -180,23 +78,12 @@ export type Email = { display: LocalizedText; address?: string };
 /** Section key -> shape of its content. */
 export type SectionContents = {
   hero: HeroContent;
-  quickLinks: QuickLinksContent;
-  notice: NoticeContent;
-  events: EventsContent;
-  submitEvent: SubmitEventContent;
-  liveInfo: LiveInfoContent;
-  sights: SightsContent;
-  partners: PartnersContent;
-  booking: BookingContent;
   services: ServicesContent;
-  news: NewsContent;
-  documents: DocumentsContent;
-  gallery: GalleryContent;
-  newsletter: NewsletterContent;
+  howItWorks: HowItWorksContent;
+  repairTracking: RepairTrackingContent;
   openingHours: OpeningHoursContent;
-  map: MapContent;
   contact: ContactContent;
-  testimonials: TestimonialsContent;
+  map: MapContent;
   footer: FooterContent;
 };
 
@@ -207,12 +94,14 @@ export type SiteConfig = {
   url?: string;
   /** Set to true only after the client approved the page. Until then: noindex. */
   approvedByClient: boolean;
+  /** Also switches the "do not enter real data" notes next to the booking buttons. */
   sampleBanner: { enabled: boolean; text: LocalizedText };
   seo: { title: LocalizedText; description: LocalizedText };
   brand: { name: LocalizedText; subtitle: LocalizedText; initial: string; logo?: SiteImage };
   contact: { address: LocalizedText; phone: Phone; email: Email };
+  /** External booking page. Without `url` the booking buttons open an explanation. */
+  booking: { url?: string };
   secondLanguage: { enabled: boolean; code: string; name: string };
   sections: { key: SectionKey; enabled: boolean }[];
-  eventCategories: EventCategory[];
   content: SectionContents;
 };
