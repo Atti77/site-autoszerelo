@@ -16,7 +16,6 @@ export type LinkItem = {
   label: LocalizedText;
   /** `#anchor` links disappear when their section is switched off. No href = plain text. */
   href?: string;
-  icon?: IconName;
 };
 
 export type SectionHeading = {

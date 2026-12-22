@@ -6,7 +6,7 @@ import type { LocalizedText } from "@/lib/types";
  */
 export const ui = {
   skipToContent: "Ugrás a tartalomhoz",
-  mainMenu: "Fő menü",
+  mainMenu: "Főmenü",
   openMenu: "Menü",
   closeMenu: "Menü bezárása",
   language: "Nyelv",

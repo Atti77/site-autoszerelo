@@ -45,6 +45,7 @@ export function ContactButton({
       <ButtonLink external href={site.booking.url} variant={variant} fullWidth={fullWidth}>
         {content}
         <span className="sr-only">
+          {" "}
           <Text text={ui.newTabHint} locale={locale} />
         </span>
       </ButtonLink>
@@ -76,7 +77,8 @@ function DemoDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
-    dialog.current?.showModal();
+    // Strict mode runs effects twice; some browsers throw when the dialog is already open.
+    if (!dialog.current?.open) dialog.current?.showModal();
   }, []);
 
   return (

@@ -21,10 +21,6 @@ export function availableLinks<T extends LinkItem>(links: T[]): T[] {
   return links.filter((link) => !link.href?.startsWith("#") || enabledAnchors.has(link.href));
 }
 
-export function availableLink<T extends LinkItem>(link: T | undefined): T | undefined {
-  return link && availableLinks([link])[0];
-}
-
 export function menuItems(): { href: string; label: LocalizedText }[] {
   return enabledSections.flatMap((key) => {
     const content = site.content[key];

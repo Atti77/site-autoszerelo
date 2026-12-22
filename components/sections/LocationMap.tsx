@@ -37,6 +37,7 @@ export function LocationMap({ content, locale }: { content: MapContent; locale: 
               <Navigation aria-hidden="true" className="size-5" />
               <Text text={ui.directions} locale={locale} />
               <span className="sr-only">
+                {" "}
                 <Text text={ui.newTabHint} locale={locale} />
               </span>
             </ButtonLink>
