@@ -57,13 +57,5 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="mb-1.5 text-xs font-bold tracking-widest text-accent-strong uppercase">{children}</p>;
 }
 
-export function EmptyMessage({ children }: { children: ReactNode }) {
-  return (
-    <p className="rounded-card border border-dashed border-line-strong bg-surface p-8 text-center text-text-muted">
-      {children}
-    </p>
-  );
-}
-
 export const cardClass = "rounded-card border border-line bg-surface shadow-sm";
-export const hoverCardClass = `${cardClass} transition hover:-translate-y-0.5 hover:border-primary-light hover:shadow-md`;
+export const hoverCardClass = `${cardClass} transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md`;

@@ -1,32 +1,28 @@
 import type { ReactNode } from "react";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold whitespace-nowrap transition";
 
 const variants = {
-  primary: "bg-accent-strong text-surface shadow-sm hover:brightness-90",
-  dark: "bg-primary text-surface shadow-sm hover:bg-primary-light",
-  ghost: "border border-surface/40 bg-surface/10 text-surface hover:bg-surface/20",
+  primary: "bg-accent-strong text-surface shadow-sm hover:brightness-110",
   outline: "border border-line-strong bg-surface text-primary hover:border-primary",
 };
 
-type Variant = keyof typeof variants;
+type ButtonStyle = { variant?: keyof typeof variants; fullWidth?: boolean };
+
+const buttonClass = ({ variant = "primary", fullWidth = false }: ButtonStyle) =>
+  `${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`;
 
 export function ButtonLink({
   href,
-  variant = "primary",
   external = false,
   children,
-}: {
-  href: string;
-  variant?: Variant;
-  external?: boolean;
-  children: ReactNode;
-}) {
+  ...style
+}: ButtonStyle & { href: string; external?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}
-      className={`${base} ${variants[variant]}`}
+      className={buttonClass(style)}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
@@ -35,20 +31,18 @@ export function ButtonLink({
 }
 
 export function Button({
-  type = "button",
-  variant = "primary",
-  fullWidth = false,
   onClick,
+  opensDialog = false,
   children,
-}: {
-  type?: "button" | "submit";
-  variant?: Variant;
-  fullWidth?: boolean;
-  onClick?: () => void;
-  children: ReactNode;
-}) {
+  ...style
+}: ButtonStyle & { onClick: () => void; opensDialog?: boolean; children: ReactNode }) {
   return (
-    <button type={type} onClick={onClick} className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""}`}>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-haspopup={opensDialog ? "dialog" : undefined}
+      className={buttonClass(style)}
+    >
       {children}
     </button>
   );

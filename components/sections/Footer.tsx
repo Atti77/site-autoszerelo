@@ -11,11 +11,11 @@ export function Footer({ content, locale }: { content: FooterContent; locale: st
     .map((column) => ({ ...column, links: availableLinks(column.links) }))
     .filter((column) => column.links.length > 0);
   return (
-    <footer id={content.id} className="on-dark mt-8 bg-footer pt-12 pb-7 text-sm text-surface/90">
+    <footer id={content.id} className="mt-8 border-t border-line bg-footer pt-12 pb-7 text-sm text-text-muted">
       <Container>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div className="space-y-2 wrap-anywhere">
-            <p className="font-heading text-lg font-bold text-surface">
+            <p className="font-heading text-lg font-bold text-primary">
               <Text text={site.brand.name} locale={locale} />
             </p>
             <p>
@@ -33,7 +33,7 @@ export function Footer({ content, locale }: { content: FooterContent; locale: st
           </div>
           {columns.map((column, index) => (
             <div key={index}>
-              <h2 className="mb-2 text-base text-surface">
+              <h2 className="mb-2 text-base">
                 <Text text={column.title} locale={locale} />
               </h2>
               <ul>
@@ -52,12 +52,12 @@ export function Footer({ content, locale }: { content: FooterContent; locale: st
             </div>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-surface/15 pt-4">
+        <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-4">
           <p>
             <Text text={content.copyright} locale={locale} />
           </p>
           <p>
-            <Text text={ui.builtBy} locale={locale} /> <strong className="text-accent-on-dark">Netvibe</strong>
+            <Text text={ui.builtBy} locale={locale} /> <strong className="text-accent-strong">Netvibe</strong>
           </p>
         </div>
       </Container>

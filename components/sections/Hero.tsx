@@ -1,74 +1,41 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { Picture } from "@/components/ui/Picture";
-import { Container } from "@/components/ui/Section";
+import { CarLift } from "@/components/sections/CarLift";
+import { ContactButton } from "@/components/ui/ContactButton";
+import { DemoNote } from "@/components/ui/DemoNote";
+import { Container, Eyebrow } from "@/components/ui/Section";
 import { Text } from "@/components/ui/Text";
-import { site } from "@/content/site";
-import { DEFAULT_LOCALE, resolveText } from "@/lib/i18n";
-import { availableLinks } from "@/lib/site";
 import type { HeroContent } from "@/lib/types";
 
-export function Hero({
-  content,
-  locale,
-  overlapped,
-}: {
-  content: HeroContent;
-  locale: string;
-  /** Leaves room for the quick links that slide over the bottom edge. */
-  overlapped: boolean;
-}) {
-  const greeting = content.greeting && resolveText(content.greeting, locale);
+export function Hero({ content, locale }: { content: HeroContent; locale: string }) {
   return (
     <section
       id={content.id}
       aria-labelledby={`${content.id}-title`}
-      className="on-dark relative overflow-hidden bg-linear-to-br from-primary to-primary-light text-surface"
+      className="overflow-hidden border-b border-line bg-linear-to-b from-surface-muted to-background"
     >
-      {content.image?.src && (
-        <>
-          <Picture image={content.image} locale={locale} sizes="100vw" priority />
-          <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/85 to-primary/60" />
-        </>
-      )}
-      <svg
-        viewBox="0 0 1440 160"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-28 w-full lg:h-40"
-      >
-        <path
-          d="M0 110C200 40 360 60 520 95s340-75 520-25 260 40 400-10v100H0z"
-          className="fill-surface-muted"
-          opacity=".22"
-        />
-        <path d="M0 130c240-40 420-10 640-15s360-35 560 5 180 5 240-10v50H0z" className="fill-background" />
-      </svg>
-      <Container className={`relative pt-14 lg:pt-20 ${overlapped ? "pb-36 lg:pb-44" : "pb-28 lg:pb-40"}`}>
-        {greeting && !greeting.fallback && (
-          <p
-            lang={locale === DEFAULT_LOCALE ? site.secondLanguage.code : DEFAULT_LOCALE}
-            className="mb-2.5 font-heading text-lg text-surface/85 italic"
-          >
-            {greeting.value}
-          </p>
-        )}
-        <h1 id={`${content.id}-title`} className="max-w-3xl text-4xl text-surface sm:text-5xl lg:text-6xl">
-          <Text text={content.title} locale={locale} />
-        </h1>
-        <p className="mt-4 mb-7 max-w-xl text-lg text-surface/95">
-          <Text text={content.lead} locale={locale} />
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {availableLinks(content.actions).map(
-            (action, index) =>
-              action.href && (
-                <ButtonLink key={action.href} href={action.href} variant={index === 0 ? "primary" : "ghost"}>
-                  {action.icon && <Icon name={action.icon} />}
-                  <Text text={action.label} locale={locale} />
-                </ButtonLink>
-              ),
+      <Container className="grid items-center gap-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-20">
+        <div>
+          {content.eyebrow && (
+            <Eyebrow>
+              <Text text={content.eyebrow} locale={locale} />
+            </Eyebrow>
           )}
+          <h1 id={`${content.id}-title`} className="text-5xl leading-[1.05] text-balance sm:text-6xl lg:text-7xl">
+            <Text text={content.title} locale={locale} />
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-text-muted">
+            <Text text={content.lead} locale={locale} />
+          </p>
+          {/* On smaller screens the action bar shows the same buttons. */}
+          <div className="mt-8 hidden lg:block">
+            <div className="flex flex-wrap gap-3">
+              <ContactButton kind="booking" locale={locale} />
+              <ContactButton kind="call" locale={locale} />
+            </div>
+            <DemoNote locale={locale} className="mt-4 text-sm" />
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-lg">
+          <CarLift />
         </div>
       </Container>
     </section>

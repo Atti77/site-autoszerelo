@@ -11,7 +11,7 @@ export function Services({ content, locale }: { content: ServicesContent; locale
         {availableLinks(content.items).map((item, index) => {
           const body = (
             <>
-              <span className="mb-3 grid size-11 place-items-center rounded-field bg-surface-muted text-primary">
+              <span className="mb-3 grid size-11 place-items-center rounded-field bg-accent-soft text-accent-strong">
                 <Icon name={item.icon} />
               </span>
               <h3 className="mb-1 text-lg">

@@ -1,3 +1,4 @@
+import { ActionBar } from "@/components/layout/ActionBar";
 import { Header } from "@/components/layout/Header";
 import { SiteSection } from "@/components/sections";
 import { Text } from "@/components/ui/Text";
@@ -33,24 +34,18 @@ export default async function Page({ params }: { params: Promise<{ locale?: stri
       )}
       <Header
         brand={site.brand}
-        phoneNumber={site.contact.phone.number}
         menu={menuItems()}
         languages={languages}
         homeHref={localePath(locale)}
         locale={locale}
       />
       <main id="tartalom" tabIndex={-1} className="outline-none">
-        {mainSections.map((key, index) => (
-          <SiteSection
-            key={key}
-            name={key}
-            previous={mainSections[index - 1]}
-            next={mainSections[index + 1]}
-            locale={locale}
-          />
+        {mainSections.map((key) => (
+          <SiteSection key={key} name={key} locale={locale} />
         ))}
       </main>
       {enabledSections.includes("footer") && <SiteSection name="footer" locale={locale} />}
+      <ActionBar locale={locale} />
     </>
   );
 }
